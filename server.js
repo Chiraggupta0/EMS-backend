@@ -3,7 +3,7 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-
+const mongoose = require("mongoose");
 const employeeRoutes = require("./routes/employeeRoutes");
 
 const loggerMiddleware = require("./middleware/loggerMiddleware");
@@ -29,7 +29,15 @@ app.get("/", (req, res) => {
 
 });
 
-
+mongoose.connect(
+  "mongodb+srv://Chirag:chirag1@cluster0.9bel9qn.mongodb.net/ems?retryWrites=true&w=majority&appName=Cluster0"
+)
+.then(()=>{
+  console.log("connected to MongoDB");
+})
+.catch((err)=>{
+  console.log(err);
+})
 app.listen(5100, () => {
 
   console.log("Server Running on Port 5100");
